@@ -1,28 +1,44 @@
-- [9. El Sistema de Gestión de Flotas Intergalácticas (StarFleet Manager)](#9-el-sistema-de-gestión-de-flotas-intergalácticas-starfleet-manager)
-  - [9.1. El Enunciado](#91-el-enunciado)
-  - [9.2. Análisis Párrafo por Párrafo (Detección de Errores y Soluciones)](#92-análisis-párrafo-por-párrafo-detección-de-errores-y-soluciones)
-    - [Párrafo 1: Las Naves (Herencia y Miembros Estáticos)](#párrafo-1-las-naves-herencia-y-miembros-estáticos)
-    - [Párrafo 2: Comportamientos Específicos (Liskov e Interfaces)](#párrafo-2-comportamientos-específicos-liskov-e-interfaces)
-    - [Párrafo 3: El Motor (Composición e Inyección de Dependencias)](#párrafo-3-el-motor-composición-e-inyección-de-dependencias)
-    - [Párrafo 4: Misiones (Muchos a Muchos)](#párrafo-4-misiones-muchos-a-muchos)
-    - [Párrafo 5: Notificaciones (DIP y OCP)](#párrafo-5-notificaciones-dip-y-ocp)
-  - [9.3. Diagrama de Clases Final (Propuesta Correcta)](#93-diagrama-de-clases-final-propuesta-correcta)
-    - [Representación en Mermaid](#representación-en-mermaid)
-  - [9.4. Análisis de Aplicación SOLID en la Solución](#94-análisis-de-aplicación-solid-en-la-solución)
-  - [9.5. Implementación StarFleet Manager](#95-implementación-starfleet-manager)
+- [9. El sistema de gestión de flotas intergalácticas (StarFleet Manager)](#9-el-sistema-de-gestión-de-flotas-intergalácticas-starfleet-manager)
+  - [9.1. El enunciado](#91-el-enunciado)
+  - [9.2. Análisis párrafo por párrafo (Detección de Errores y Soluciones)](#92-análisis-párrafo-por-párrafo-detección-de-errores-y-soluciones)
+    - [Párrafo 1: las naves (Herencia y Miembros Estáticos)](#párrafo-1-las-naves-herencia-y-miembros-estáticos)
+    - [Párrafo 2: comportamientos específicos (Liskov e Interfaces)](#párrafo-2-comportamientos-específicos-liskov-e-interfaces)
+    - [Párrafo 3: el motor (Composición e Inyección de Dependencias)](#párrafo-3-el-motor-composición-e-inyección-de-dependencias)
+    - [Párrafo 4: misiones (Muchos a Muchos)](#párrafo-4-misiones-muchos-a-muchos)
+    - [Párrafo 5: notificaciones (DIP y OCP)](#párrafo-5-notificaciones-dip-y-ocp)
+  - [9.3. Diagrama de clases final (Propuesta Correcta)](#93-diagrama-de-clases-final-propuesta-correcta)
+    - [Representación en mermaid](#representación-en-mermaid)
+  - [9.4. Análisis de aplicación SOLID en la solución](#94-análisis-de-aplicación-solid-en-la-solución)
+  - [9.5. Implementación StarFleet manager](#95-implementación-starfleet-manager)
     - [Análisis técnico de la sintaxis C#](#análisis-técnico-de-la-sintaxis-c)
-    - [¿Cómo ver esto en el Diagrama UML?](#cómo-ver-esto-en-el-diagrama-uml)
-  - [9.6. Aplicando Factory](#96-aplicando-factory)
-    - [1. ¿Por qué usar un Factory en nuestro sistema?](#1-por-qué-usar-un-factory-en-nuestro-sistema)
+    - [¿Cómo ver esto en el diagrama UML?](#cómo-ver-esto-en-el-diagrama-uml)
+  - [9.6. Aplicando factory](#96-aplicando-factory)
+    - [1. ¿Por qué usar un factory en nuestro sistema?](#1-por-qué-usar-un-factory-en-nuestro-sistema)
     - [2. Implementación en C#](#2-implementación-en-c)
-    - [3. Representación en Mermaid](#3-representación-en-mermaid)
-    - [5. Análisis SOLID del Factory](#5-análisis-solid-del-factory)
+    - [3. Representación en mermaid](#3-representación-en-mermaid)
+    - [4. Análisis SOLID del factory](#4-análisis-solid-del-factory)
 
 
+# 9. El sistema de gestión de flotas intergalácticas (StarFleet Manager)
 
-# 9. El Sistema de Gestión de Flotas Intergalácticas (StarFleet Manager)
+> 💡 **Punto de partida:** ¿Cuántas veces has copiado un enunciado entero para luego no saber ni por dónde empezarlo? Aquí tienes uno de esos: cinco párrafos, un sistema de flotas y mil decisiones de diseño escondidas. Vamos a leerlo como lo haría un analista: **párrafo por párrafo**.
 
-## 9.1. El Enunciado
+> 💡 **¿Por qué me importa?**
+> Este es el tipo de ejercicio que cae en el examen: un enunciado largo donde cada frase esconde una decisión. Si aprendes a leerlo así —frase a frase, traduciendo a clases, relaciones y principios SOLID— cualquier enunciado se te queda corto.
+> 
+> 🔗 **Conexión con otros puntos:** Este punto es el **resumen práctico de todo el tema**: clases (Puntos 01 y 02), relaciones (03), herencia y composición (04), análisis (05), Mermaid (06) y SOLID (08). Si algo no te cuadra mientras lo lees, vuelve al punto correspondiente y verás que ya lo pasaste.
+
+En este punto resolveremos un caso completo de principio a fin: un enunciado real, su análisis párrafo por párrafo, el diagrama de clases resultante y su implementación en C#, terminando con el patrón Factory.
+
+**Objetivos de aprendizaje:**
+
+- Aplicar el análisis lingüístico a un enunciado largo y complejo
+- Tomar decisiones de diseño (clases abstractas, estáticos, interfaces) justificándolas con SOLID
+- Construir el diagrama de clases completo de un sistema
+- Traducir el diagrama a código C# real
+- Aplicar el patrón Factory para centralizar la creación de objetos (CCEE d y e)
+
+## 9.1. El enunciado
 
 "La Flota necesita un sistema para gestionar sus **Naves**. Existen dos tipos de naves: **Cazas de Combate** y **Cargueros**. Todas las naves tienen un número de serie único, un nombre y una función para `Despegar()`.
 
@@ -34,46 +50,44 @@ Las Naves realizan **Misiones**. Una Nave puede participar en muchas Misiones, y
 
 Por último, el sistema debe enviar **Notificaciones** al Almirantazgo cada vez que una nave despega. Actualmente se usa Email, pero en el futuro se usará Holograma."
 
----
 
-## 9.2. Análisis Párrafo por Párrafo (Detección de Errores y Soluciones)
+## 9.2. Análisis párrafo por párrafo (Detección de Errores y Soluciones)
 
-### Párrafo 1: Las Naves (Herencia y Miembros Estáticos)
+### Párrafo 1: las naves (Herencia y Miembros Estáticos)
 
 * **Análisis:** "Cazas y Cargueros son tipos de Naves".
 * **❌ Error común:** Hacer `Nave` como clase normal.
 * **✅ Solución:** `Nave` debe ser **Abstracta** (no existe una nave "genérica" en el aire). El contador de naves totales debe ser un atributo **Estático** (`static int _totalNaves$`).
 * **SOLID:** Cumplimos **OCP** (Abierto/Cerrado) al permitir crear nuevos tipos de naves (ej. 'Explorador') heredando de `Nave`.
 
-### Párrafo 2: Comportamientos Específicos (Liskov e Interfaces)
+### Párrafo 2: comportamientos específicos (Liskov e Interfaces)
 
 * **Análisis:** "Cazas disparan, Cargueros cargan".
 * **❌ Error común:** Poner `Disparar()` en la clase padre `Nave` y que el Carguero lance una excepción.
 * **✅ Solución (Liskov):** Creamos una interfaz `IAtacante` para el método `Disparar()`. Solo el Caza la implementa.
 
-### Párrafo 3: El Motor (Composición e Inyección de Dependencias)
+### Párrafo 3: el motor (Composición e Inyección de Dependencias)
 
 * **Análisis:** "Si la nave muere, el motor muere" + "Cambiar motor sin rediseñar".
 * **❌ Error común:** Que la `Nave` herede de `Motor` o que instancie el motor dentro del constructor (`_motor = new MotorPlasma()`).
 * **✅ Solución (DIP):** Usar **Composición** (rombo negro) y **Inyección de Dependencias**. La `Nave` depende de una interfaz `IMotor`. El motor se pasa por constructor.
 
-### Párrafo 4: Misiones (Muchos a Muchos)
+### Párrafo 4: misiones (Muchos a Muchos)
 
 * **Análisis:** "Nave - Misión (N:M) con atributos adicionales (Rol, Fecha)".
 * **❌ Error común:** Listas directas de Misiones en Nave y Naves en Misión.
 * **✅ Solución:** Crear la clase intermedia **AsignacionMision** que rompa la relación y guarde el `Rol` y la `Fecha`.
 
-### Párrafo 5: Notificaciones (DIP y OCP)
+### Párrafo 5: notificaciones (DIP y OCP)
 
 * **Análisis:** "Hoy Email, mañana Holograma".
 * **❌ Error común:** Escribir `EmailService.Send()` dentro del método `Despegar()`.
 * **✅ Solución:** La Nave recibe un `INotificador` por inyección de dependencias.
 
----
 
-## 9.3. Diagrama de Clases Final (Propuesta Correcta)
+## 9.3. Diagrama de clases final (Propuesta Correcta)
 
-### Representación en Mermaid
+### Representación en mermaid
 
 ```mermaid
 classDiagram
@@ -242,9 +256,8 @@ caza.Disparar();
 carguero.CargarMercancia();
 ```
 
----
 
-## 9.4. Análisis de Aplicación SOLID en la Solución
+## 9.4. Análisis de aplicación SOLID en la solución
 
 1. **S (Responsabilidad Única):** La `Nave` solo se encarga de su lógica de vuelo. El envío de mensajes lo delega a `INotificador` y la propulsión a `IMotor`.
 2. **O (Abierto/Cerrado):** Podemos añadir un `MotorElectrico` simplemente implementando la interfaz `IMotor`, sin tocar una sola línea de la clase `Nave`.
@@ -252,9 +265,10 @@ carguero.CargarMercancia();
 4. **I (Segregación de Interfaces):** `IAtacante` es una interfaz específica. Si hubiera naves que solo reparan, crearíamos `IReparador`.
 5. **D (Inversión de Dependencias):** La `Nave` no sabe qué motor tiene (Plasma o Antimateria), solo sabe que tiene "algo" que cumple el contrato `IMotor`.
 
----
 
-## 9.5. Implementación StarFleet Manager 
+## 9.5. Implementación StarFleet manager
+
+Con el diseño ya montado, este es el código completo de la solución tal como lo escribirías en el proyecto:
 
 ```csharp
 using System;
@@ -381,7 +395,6 @@ public class AsignacionMision(Nave nave, Mision mision, string rol)
 
 ```
 
----
 
 ### Análisis técnico de la sintaxis C#
 
@@ -390,22 +403,21 @@ public class AsignacionMision(Nave nave, Mision mision, string rol)
 3. **Target-typed new (`new()`):** En la línea `Mision yavin = new()`, el compilador ya sabe que es una misión por el tipo de la izquierda.
 4. **Read-only auto-properties:** Al usar `public string NumSerie { get; } = numSerie;`, la propiedad es de solo lectura y se asigna en el momento de la construcción.
 
-### ¿Cómo ver esto en el Diagrama UML?
+### ¿Cómo ver esto en el diagrama UML?
 
 Aunque el código sea más corto, **el diagrama de clases resultante en Rider o Mermaid es el mismo**. El lenguaje cambia (es más eficiente), pero la arquitectura (la relación entre las cajas) permanece igual.
 
-## 9.6. Aplicando Factory 
+## 9.6. Aplicando factory 
 El patrón **Factory (Fábrica)** es un patrón de diseño creacional que soluciona el problema de instanciar objetos concretos sin tener que especificar la clase exacta en el código cliente. Es especialmente útil cuando la creación de objetos es compleja o cuando queremos abstraer el proceso de creación.
 
 En lugar de hacer `new Caza(...)` por todo nuestro programa, le pedimos a una "Fábrica" que cree la nave por nosotros.
 
-### 1. ¿Por qué usar un Factory en nuestro sistema?
+### 1. ¿Por qué usar un factory en nuestro sistema?
 
 1. **Desacoplamiento:** El programa principal no necesita saber cómo se construye un Caza o un Carguero, ni qué dependencias (motores, notuladores) requiere.
 2. **Abstracción:** Si mañana el `Caza` necesita un tercer parámetro en su constructor, solo lo cambiamos en la Fábrica, no en 50 sitios del código.
 3. **Control:** La fábrica puede decidir, según un parámetro, qué tipo de objeto devolver.
 
----
 
 ### 2. Implementación en C#
 
@@ -462,9 +474,8 @@ public class NaveFactory(IMotor motorDefault, INotificador notificadorDefault)
 
 ```
 
----
 
-### 3. Representación en Mermaid
+### 3. Representación en mermaid
 
 El patrón Factory añade una nueva clase que "conoce" a todas las demás para poder crearlas. En UML se representa con una flecha de **Dependencia** (línea discontinua) hacia las clases que instancia.
 
@@ -489,11 +500,32 @@ classDiagram
 
 ```
 
----
 
-### 5. Análisis SOLID del Factory
+### 4. Análisis SOLID del factory
 
 * **S (Responsabilidad Única):** Hemos quitado al `Program` (cliente) la responsabilidad de saber configurar naves. Ahora solo la tiene la `NaveFactory`.
 * **D (Inversión de Dependencias):** La fábrica inyecta el motor y el notificador automáticamente. El cliente ni siquiera sabe que las naves necesitan un motor para ser creadas.
 * **Encapsulamiento:** Si el día de mañana queremos que todos los `Cazas` salgan con un `MotorAntimateria` por defecto, solo cambiamos una línea dentro de la fábrica.
 
+📌 **Ejemplo real:** Este mismo recorrido —enunciado largo, análisis párrafo por párrafo, diagrama y después código— es el que sigue cualquier equipo cuando llega una especificación de un cliente. En una consultora, el primer entregable suele ser exactamente esto: el diagrama de clases que da por bueno el cliente **antes** de escribir una línea de código.
+
+> 💡 **Buenas prácticas para un enunciado largo:**
+> - **Subraya mientras lees.** Un color para clases, otro para relaciones y otro para las restricciones («cuántas», «sin cambiar», «en el futuro»).
+> - **Traduce cada párrafo antes de pasar al siguiente.** No esperes a entender el enunciado entero: el diseño se construye por piezas.
+> - **Cada «debe» esconde una restricción.** Si dice «permitir cambiar el motor sin rediseñar la nave», ahí hay una interfaz esperando.
+> - **Revisa con el checklist SOLID del Punto 08** antes de dar el diseño por bueno.
+
+**Resumen del punto:**
+
+| Concepto | Descripción |
+|----------|-------------|
+| **Análisis por párrafos** | Cada párrafo del enunciado se traduce a clases, relaciones y decisiones justificadas |
+| **Clase abstracta** | `Nave`: no existe una nave genérica, solo Cazas y Cargueros |
+| **Miembro estático** | El contador de naves totales pertenece a la clase, no a cada nave |
+| **Interfaz por capacidad** | `IAtacante` solo para lo que dispara (evita que un carguero lance excepciones) |
+| **Composición del motor** | Si la nave muere, su motor muere: rombo lleno |
+| **Muchos a muchos** | Nave ↔ Misión se rompe con una clase intermedia que guarda rol y fecha |
+| **DIP en notificaciones** | El sistema depende de `INotificador`, no de `Email` |
+| **Patrón Factory** | Centraliza creación e inyección: el cliente no monta naves a mano |
+
+> 💡 **¿Qué viene después?** En el **Punto 10: Museo de los horrores** verás todos estos errores ya cometidos, con su castigo: los anti-patrones que surgen cuando se ignora todo lo que aquí se hizo bien.
