@@ -1,4 +1,27 @@
-### Preguntas de Investigación y Desarrollo
+- [Práctica 2: cuestionario de desarrollo](#práctica-2-cuestionario-de-desarrollo)
+  - [Preguntas de investigación y desarrollo](#preguntas-de-investigación-y-desarrollo)
+
+
+# Práctica 2: cuestionario de desarrollo
+
+> 💡 **Punto de partida:** El test anterior te decía si acertabas; estas quince preguntas te piden que lo expliques. Si no sabes articular un concepto con tus palabras, aún no lo tienes del todo.
+
+**Objetivos de aprendizaje:**
+
+- Explicar con tus propias palabras los conceptos clave del tema
+- Comparar opciones de diseño y justificar cuál eliges y por qué
+- Conectar los principios SOLID con situaciones concretas de los apuntes
+
+**Instrucciones:** Responde por escrito, con un párrafo razonado por pregunta. Usa los ejemplos de los puntos cuando ayuden a tu argumento; no hace falta que copies literalmente los apuntes.
+
+📌 **Ejemplo real:** En las pruebas de proyecto del ciclo suele pedirse exactamente esto: no «reproduce la tabla», sino «argumenta por qué tu diseño usa composición en lugar de herencia». Saber defender una decisión vale más que saberla nombrar.
+
+> 💡 **Buenas prácticas para responder:**
+> - **Empieza por la definición y después por el ejemplo:** primero qué es, luego un caso del tema.
+> - **Si la pregunta compara dos cosas, contesta a las dos:** medio punto en cada mitad.
+> - **Cierra siempre con la consecuencia:** qué se rompe si haces lo contrario.
+
+### Preguntas de investigación y desarrollo
 
 1.  **El Rol de la Abstracción en el Modelado:** Explica por qué un modelo de diseño no debe intentar copiar la realidad de forma exacta. Pon un ejemplo de un atributo de una persona que sea relevante para un sistema bancario pero irrelevante para un sistema de gestión hospitalaria.
 2.  **Modelado de Dominio vs. Diseño:** Compara los objetivos de un **Modelo de Dominio** y un **Modelo de Diseño**. ¿En qué momento del flujo de trabajo un analista decide añadir tipos de datos y modificadores de acceso específicos de C#?.

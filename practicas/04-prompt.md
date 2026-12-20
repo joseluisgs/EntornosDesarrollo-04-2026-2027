@@ -1,10 +1,22 @@
-# 🤖 Práctica 04: Ingeniería de Prompts y Auditoría de IA
+- [Práctica 4: ingeniería de prompts y auditoría de IA](#práctica-4-ingeniería-de-prompts-y-auditoría-de-ia)
+  - [Guía rápida de prompting para UML](#guía-rápida-de-prompting-para-uml)
+  - [Entrega](#entrega)
 
-> **Objetivo:** La Inteligencia Artificial es una herramienta potente, pero **no es infalible**. Un buen ingeniero de software no "copia y pega" lo que dice la IA; lo **audita, corrige y mejora**. En esta práctica, actuarás como **Lead Architect** revisando el trabajo de un "Asistente Junior" (la IA).
 
----
+# Práctica 4: ingeniería de prompts y auditoría de IA
 
-## 🛠️ Guía Rápida de Prompting para UML
+> 💡 **Punto de partida:** Le pides a una IA que te diseñe un sistema y te devuelve un diagrama impecable… ¿y si tiene un error metido en mitad? Saber leer críticamente lo que genera una herramienta es hoy una competencia tan importante como programar.
+
+**Objetivos de aprendizaje:**
+
+- Redactar prompts efectivos: rol, tarea, restricciones y contexto
+- Auditar el resultado de una IA detectando errores de modelado y de sintaxis
+- Distinguir composición de agregación en un diseño ajeno
+- Entregar una corrección argumentada, no solo un «esto está mal»
+
+> 📝 **Objetivo:** La Inteligencia Artificial es una herramienta potente, pero **no es infalible**. Un buen ingeniero de software no "copia y pega" lo que dice la IA; lo **audita, corrige y mejora**. En esta práctica, actuarás como **Lead Architect** revisando el trabajo de un "Asistente Junior" (la IA).
+
+## Guía rápida de prompting para UML
 
 Para obtener buenos resultados, usa esta estructura de prompt:
 
@@ -13,13 +25,12 @@ Para obtener buenos resultados, usa esta estructura de prompt:
 3.  **Restricciones:** "Usa C# 12, Respeta principios SOLID, Usa 'classDiagram' para Mermaid."
 4.  **Contexto:** (El enunciado del ejercicio).
 
----
 
 **📝 Ejercicio 1:** El Caso de la "Biblioteca Zombie" (Ingeniería Directa)
 
 **Contexto:** Vamos a ver si la IA entiende la diferencia crítica entre **Composición** (muerte en cascada) y **Agregación** (supervivencia).
 
-### 1. Tu Tarea
+### Tu tarea
 Copia y pega el siguiente prompt en tu chat con la IA (ChatGPT, Gemini, Claude):
 
 > "Actúa como experto UML. Diseña un sistema para una Biblioteca.
@@ -30,7 +41,7 @@ Copia y pega el siguiente prompt en tu chat con la IA (ChatGPT, Gemini, Claude):
 > **Regla Crítica 2:** Un Libro se compone de **Páginas**. Si el libro se destruye, las páginas también.
 > Genera el diagrama Mermaid y el código C#."
 
-### 2. La Auditoría (Lo que debes responder)
+### La auditoría (lo que debes responder)
 Analiza la solución de la IA y responde a estas preguntas en tu informe:
 
 1.  **Prueba del Algodón (Composición):** Mira el código de `Libro`. ¿Ha creado una lista `List<Pagina>`? ¿Las páginas se crean *dentro* del constructor del Libro (Correcto) o se pasan desde fuera (Incorrecto)?
@@ -39,13 +50,12 @@ Analiza la solución de la IA y responde a estas preguntas en tu informe:
     *   *Correcto:* Debería ser una Agregación o una Asociación simple.
 3.  **Corrección:** Si la IA falló, escribe tú el código Mermaid corregido.
 
----
 
 **📝 Ejercicio 2:** La Pasarela de Pagos "Open/Closed" (Ingeniería Directa)
 
 **Contexto:** Vamos a probar si la IA aplica patrones de diseño (Strategy) o si hace "código espagueti" con `if/else`.
 
-### 1. Tu Tarea
+### Tu tarea
 Usa este prompt:
 
 > "Diseña un módulo de ventas para un E-Commerce.
@@ -54,7 +64,7 @@ Usa este prompt:
 > Diseña el sistema cumpliendo estrictamente el **Principio Open/Closed (La O de SOLID)**: Debo poder añadir nuevos métodos de pago **sin tocar ni una línea de código** de la clase Pedido.
 > Dame el Mermaid y el C#."
 
-### 2. La Auditoría
+### La auditoría
 Revisa el código C# generado:
 
 1.  **Detector de "Ifs":** ¿La clase `Pedido` tiene un `switch` o `if (tipo == "PayPal")`?
@@ -63,13 +73,12 @@ Revisa el código C# generado:
     *   *Correcto:* `public void ProcesarCobro(IPago metodo) { metodo.Pagar(this.Total); }`
 3.  **Refactorización:** Si la IA no usó el patrón Strategy, pídele explícitamente: *"Refactoriza usando el Patrón Strategy"*. Compara ambas soluciones.
 
----
 
 **📝 Ejercicio 3:** El Detector de Mentiras (Ingeniería Inversa)
 
 **Contexto:** A veces el código hace una cosa y la documentación (o la IA) dice otra. Vamos a darle a la IA un código con un **Patrón Singleton** y ver si lo detecta o alucina relaciones que no existen.
 
-### 1. El Código Fuente (Copia esto)
+### El código fuente (cópialo)
 ```csharp
 public class DatabaseConnection {
     // La instancia estática es la clave del Singleton
@@ -93,11 +102,11 @@ public class UsuarioRepositorio {
 }
 ```
 
-### 2. Tu Tarea
+### Tu tarea
 Pide a la IA:
 > "Actúa como experto en Ingeniería Inversa. Analiza este código C# y genera su diagrama de clases en Mermaid. Explica qué patrón de diseño se está utilizando."
 
-### 3. La Auditoría
+### La auditoría
 Analiza su respuesta:
 
 1.  **Detección del Patrón:** ¿Ha identificado que es un **Singleton**?
@@ -108,11 +117,18 @@ Analiza su respuesta:
         *   *Correcto:* Una flecha de dependencia (`..>`) o uso.
         *   *Incorrecto:* Una flecha de asociación (`-->`) o composición (`*--`). (No hay un campo `DatabaseConnection` dentro de `UsuarioRepositorio`, es una variable local temporal).
 
----
 
-## 📢 Entrega
+## Entrega
 Crea un documento `Informe_Auditoria_IA.md` donde incluyas:
 1.  El prompt exacto que usaste.
 2.  El diagrama/código que te dio la IA.
 3.  Tu análisis crítico (qué hizo bien y qué hizo mal).
 4.  La versión corregida por ti (si fue necesaria).
+
+📌 **Ejemplo real:** En las empresas ya es rutinario que el código generado por IA pase por revisión humana antes de entrar en la rama principal: el revisor no escribe, pero firma. Esta práctica te entrena exactamente en ese papel, que es el que vas a ocupar desde el primer día.
+
+> 💡 **Buenas prácticas para auditar a la IA:**
+> - **No confíes en los nombres bonitos.** Si la IA nombra una clase `GestorDeCosas`, pregúntate qué hace de verdad.
+> - **Comprueba siempre las relaciones.** El error más caro no es un atributo mal puesto, sino una flecha que dice composición donde había agregación.
+> - **Pide la justificación:** «¿por qué esta es composición y no agregación?» es la pregunta que separa a quien usa la herramienta de quien la entiende.
+> - **Corrige y vuelve a preguntar:** la segunda respuesta suele ser mejor que la primera, pero solo si le devuelves el error concreto.

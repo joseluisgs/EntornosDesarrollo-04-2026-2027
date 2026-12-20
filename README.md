@@ -1,22 +1,22 @@
-# Entornos de Desarrollo - 04 Diseño OO y UML: Diagrama de Clases
+# Entornos de Desarrollo - 04 - Diseño OO y UML: Diagrama de Clases
 
-Tema 04. Diseño OO y UML: Diagrama de Clases. 1DAW. Curso 2026-72027.
+UD04. Diseño OO y UML: Diagrama de Clases. 1DAW. Curso 2026-2027.
 
 ![imagen](https://raw.githubusercontent.com/joseluisgs/EntornosDesarrollo-00-2022-2023/master/images/entornos.png)
 
 
 ## Contenidos
-1. [Introducción al Modelado con UML](01-Introduccion.md)
-2. [Anatomía de una Clase y Elementos Especiales](02-clases-elementos.md)
-3. [Relaciones, Estructura e Inyección de Dependencias](03-relaciones-estructura-inyeccion.md)
-4. [El Gran Dilema: Herencia vs. Composición](04-herencia-vs-composicion.md)
-5. [Técnicas de Análisis y Trucos (El Método del Analista)](05-tecnicas-analisis-trucos.md)
-6. [Herramientas de Representación: Del Dibujo al Código](06-herramientas-representacion.md)
-7. [JetBrains Rider: Integración Total y Flujo de Trabajo Real](07-jetbrains-rider-flujo-trabajo.md)
-8. [Principios SOLID: Contraejemplos y Soluciones](08-principios-solid.md)
-9. [El Sistema de Gestión de Flotas Intergalácticas (StarFleet Manager)](09-sistema-gestion-flotas-intergalacticas.md)
-10. [Museo de los Horrores: Anti-Patrones y Errores Comunes](10-museo-horrores.md)
-11. [Resumen](11-resumen.md)
+1. [Introducción al modelado con UML](01-Introduccion.md)
+2. [Anatomía de una clase y elementos especiales](02-clases-elementos.md)
+3. [Relaciones, estructura e inyección de dependencias](03-relaciones-estructura-inyeccion.md)
+4. [El gran dilema: herencia vs. composición](04-herencia-vs-composicion.md)
+5. [Técnicas de análisis y trucos (El Método del Analista)](05-tecnicas-analisis-trucos.md)
+6. [Herramientas de representación: del dibujo al código](06-herramientas-representacion.md)
+7. [JetBrains Rider: integración total y flujo de trabajo real](07-jetbrains-rider-flujo-trabajo.md)
+8. [Principios SOLID: contraejemplos y soluciones](08-principios-solid.md)
+9. [El sistema de gestión de flotas intergalácticas (StarFleet Manager)](09-sistema-gestion-flotas-intergalacticas.md)
+10. [Museo de los horrores: Anti-Patrones y errores comunes](10-museo-horrores.md)
+11. [Resumen y conclusiones](11-resumen.md)
 
 
 ## Contenido en Youtube

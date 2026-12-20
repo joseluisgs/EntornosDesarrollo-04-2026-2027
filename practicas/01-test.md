@@ -1,8 +1,4 @@
-
-
-### Cuestionario de Diseño Orientado a Objetos y UML (1DAW)
-
-- [Cuestionario de Diseño Orientado a Objetos y UML (1DAW)](#cuestionario-de-diseño-orientado-a-objetos-y-uml-1daw)
+- [Práctica 1: test de conocimientos](#práctica-1-test-de-conocimientos)
   - [Bloque 1: Introducción y Conceptos Fundamentales](#bloque-1-introducción-y-conceptos-fundamentales)
   - [Bloque 2: Anatomía de la Clase y Visibilidad](#bloque-2-anatomía-de-la-clase-y-visibilidad)
   - [Bloque 3: Relaciones y Estructura](#bloque-3-relaciones-y-estructura)
@@ -10,6 +6,25 @@
   - [Bloque 5: Análisis Lingüístico y SOLID](#bloque-5-análisis-lingüístico-y-solid)
   - [Bloque 6: Herramientas y Casos Prácticos](#bloque-6-herramientas-y-casos-prácticos)
 
+
+# Práctica 1: test de conocimientos
+
+> 💡 **Punto de partida:** ¿Te has preguntado si realmente dominas el tema o solo te suena de oídas? Este test de 50 preguntas te lo dice en veinte minutos: si fallas en los bloques 1 y 2, vuelve al Punto 01; si tropiezas en el 5 y el 6, repasa los puntos 05 y 08.
+
+**Objetivos de aprendizaje:**
+
+- Repasar los conceptos de POO, UML y las relaciones entre clases
+- Detectar en qué bloques necesitas volver a leer antes del examen
+- Familiarizarte con el formato de las preguntas de opción múltiple
+
+**Instrucciones:** Lee cada pregunta con calma y marca la única opción correcta. Cuando termines, comprueba con el texto de los puntos correspondientes todo lo que hayas dudado.
+
+📌 **Ejemplo real:** Los test de opción múltiple son el formato dominante en las pruebas teóricas de las familias de FP y de las certificaciones de fabricantes (Microsoft, Oracle): te obligan a distinguir la respuesta correcta de tres que «suenan bien», que es exactamente lo que se te exige en el examen.
+
+> 💡 **Buenas prácticas para hacer el test:**
+> - **Responde primero las que dominas** y deja las dudosas para el final; casi siempre hay una que se descarta con lo que recuerdas de otra pregunta.
+> - **Lee completo el enunciado:** palabras como «siempre», «nunca» o «únicamente» suelen marcar la falsa.
+> - **Si dudas entre dos, vuelve al punto:** en el examen no habrá duda que valga más que saber dónde mirar.
 
 #### Bloque 1: Introducción y Conceptos Fundamentales
 **1. ¿Cuál es el principal objetivo del modelado con UML antes de programar?**
