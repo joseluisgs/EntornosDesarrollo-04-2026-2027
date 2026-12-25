@@ -31,7 +31,7 @@ Puedes encontrar la chuleta definitiva en el siguiente enlace:
 
 ## Presentaciones
 
-- Presentación PDF ([tema claro](#), [tema oscuro](~#~))
+- Presentación PDF ([tema claro](./presentaciones/UD04-claro.pdf), [tema oscuro](./presentaciones/UD04-oscuro.pdf))
 
 ## Resultados de Aprendizaje y Criterios de Evaluación
 
