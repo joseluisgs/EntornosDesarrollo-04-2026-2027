@@ -20,7 +20,11 @@ UD04. Diseño OO y UML: Diagrama de Clases. 1DAW. Curso 2026-2027.
 
 
 ## Contenido en Youtube
-- [Resumen](#)
+- [Resumen](https://youtu.be/Wy4rMRO9rCE)
+- [Clases y relaciones](https://youtu.be/BIX_jfx9TJw)
+- [Herramientas de representación](https://youtu.be/Lu7p4u_tPfs)
+- [Principios SOLID](https://youtu.be/wqwBtlnA3rk)
+- [Herencia vs. Composición](https://youtu.be/3F4yXqLjzTQ)
 - [Lista de reproducción](https://www.youtube.com/playlist?list=PLIaRVRNDWeMA)
 
 
